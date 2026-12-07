@@ -60,7 +60,7 @@
   ],
 
   "pip_requirements": {
-    "fileMatch": ["(^|/)requirements.*\\.txt$"]
+    "managerFilePatterns": ["/(^|/)requirements.*\\.txt$/"]
   },
 
   "commitMessagePrefix": "chore(deps):",
