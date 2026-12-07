@@ -2,8 +2,10 @@ name: Renovate
 
 on:
   schedule:
-    # Run every Monday at 01:00 UTC (before 6am SGT per renovate.json schedule)
-    - cron: "0 1 * * 1"
+    # Sunday 21:00 UTC = Monday 05:00 SGT, inside renovate.json's
+    # "before 6am on Monday" (Asia/Singapore) window. 01:00 UTC was 09:00 SGT,
+    # outside the window, so Renovate skipped every scheduled update.
+    - cron: "0 21 * * 0"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -31,6 +33,8 @@ jobs:
         env:
           # Set LOG_LEVEL=debug for verbose output
           LOG_LEVEL: info
+          # Without this Renovate scans no repository ("No repositories found").
+          RENOVATE_REPOSITORIES: ${{ github.repository }}
           RENOVATE_DRY_RUN: ${{ inputs.dry_run == 'true' && 'full' || 'null' }}
         with:
           token: ${{ secrets.RENOVATE_TOKEN }}
