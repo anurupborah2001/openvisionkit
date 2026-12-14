@@ -56,7 +56,7 @@ jobs:
     steps:
       # ── Checkout ───────────────────────────────────────────────────────────
       - name: Check out repository (full history for changelog)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           fetch-depth: 0
           fetch-tags: true
@@ -64,7 +64,7 @@ jobs:
 
       # ── Toolchain ──────────────────────────────────────────────────────────
       - name: Set up uv
-        uses: astral-sh/setup-uv@v5
+        uses: astral-sh/setup-uv@v6
         with:
           python-version: "3.11"
           enable-cache: true
@@ -195,13 +195,13 @@ jobs:
 
     steps:
       - name: Check out repository at tag
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           ref: ${{ needs.release.outputs.tag }}
           fetch-tags: true
 
       - name: Set up uv
-        uses: astral-sh/setup-uv@v5
+        uses: astral-sh/setup-uv@v6
         with:
           python-version: "3.11"
           enable-cache: true
