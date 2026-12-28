@@ -46,10 +46,15 @@ jobs:
             --output pip-audit-sbom.json \
             --progress-spinner off || true
 
+      # CVE-2026-137940 (pillow <= 13.0.0): ImageMath divide or modulo by -1 can
+      # crash the process. Neither this package nor its dependencies use ImageMath.
+      # The fix is merged for pillow 13.1.0, due 2027-01-02: bump pillow and
+      # remove the ignore once it is released.
       - name: Run pip-audit (fail on critical)
         run: |
           uv run pip-audit \
             --local \
+            --ignore-vuln CVE-2026-137940 \
             --progress-spinner off
 
       - name: Upload SBOM artifact
